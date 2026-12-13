@@ -14,7 +14,6 @@ The emphasis is on **not fooling yourself**: no look-ahead, realistic costs, out
 
 ## Status
 
-Active personal research project (May 2026 – present).
 
 | Module | Scope | Status |
 |---|---|---|
