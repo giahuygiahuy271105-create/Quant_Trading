@@ -6,6 +6,8 @@
 
 Personal project (May 2026 – present) by Bùi Gia Huy. Bản tiếng Việt: [README.vi.md](README.vi.md).
 
+**A self-designed curriculum in quantitative trading.** Each sprint goes theory → spec → challenge → implementation → review → ADR, anchored to reference texts (López de Prado, *Advances in Financial Machine Learning*; Chan, *Quantitative Trading* and *Algorithmic Trading*; McNeil, Frey & Embrechts, *Quantitative Risk Management*; Grinold & Kahn, *Active Portfolio Management*). SPY is used on purpose: a long, liquid history that spans several distinct market regimes (2008, COVID, 2022) and matches the textbook examples, so each method can be checked against known behaviour. Vietnamese market data is the subject of my thesis repo, [vnindex-regime-ml](https://github.com/giahuygiahuy271105-create/vnindex-regime-ml).
+
 A Python framework for researching and stress-testing systematic trading strategies on **SPY daily data, 2007–2024** (4,529 bars). It is built module by module, and every sprint closes with an Architecture Decision Record (ADR) that states the goal, the design chosen, why, and what was traded away.
 
 The emphasis is on **not fooling yourself**: no look-ahead, realistic costs, out-of-sample validation, pre-registered hypotheses, and negative results written up instead of tuned away.
@@ -22,6 +24,8 @@ Active personal research project (May 2026 – present).
 | P. Portfolio | Covariance estimation, Markowitz, risk parity | ⬜ Planned |
 
 **Next in Module 3:** Deflated Sharpe Ratio & PBO (3.6b), bootstrap and permutation tests (3.6c), leverage, funding and risk of ruin (3.7). Full plan: [`docs/ROADMAP-v3.1.md`](docs/ROADMAP-v3.1.md).
+
+**Commit history:** development was done locally from May 2026 and published in December 2026, so the Git history here is short. Sprint-by-sprint progress and decisions are recorded in the [ADRs](docs/adr/) and the [roadmap](docs/ROADMAP-v3.1.md). Milestones by ADR date: data pipeline (Jun 2026) → signals (Jun–Jul) → backtest engine, metrics and costs (late Jul) → orthogonal metrics (Aug) → walk-forward (Sep).
 
 **Tests:** 237 pytest tests; CI runs all of them except one that needs downloaded market data.
 

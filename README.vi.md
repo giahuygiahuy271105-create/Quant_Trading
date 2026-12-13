@@ -8,6 +8,8 @@
 
 Dự án cá nhân (05/2026 – nay) của Bùi Gia Huy. English version: [README.md](README.md).
 
+**Một lộ trình tự học Quant Trading do tôi tự thiết kế.** Mỗi sprint đi qua lý thuyết → đặc tả → phản biện → triển khai → review → ADR, bám theo tài liệu tham khảo (López de Prado, *Advances in Financial Machine Learning*; Chan, *Quantitative Trading* và *Algorithmic Trading*; McNeil, Frey & Embrechts, *Quantitative Risk Management*; Grinold & Kahn, *Active Portfolio Management*). Dự án dùng SPY có chủ đích: lịch sử dài, thanh khoản cao, trải qua nhiều trạng thái thị trường khác nhau (2008, COVID, 2022) và khớp với ví dụ trong sách, nên kiểm tra được từng phương pháp với hành vi đã biết. Dữ liệu thị trường Việt Nam là đối tượng của repo khóa luận [vnindex-regime-ml](https://github.com/giahuygiahuy271105-create/vnindex-regime-ml).
+
 Hệ thống Python dùng để nghiên cứu và kiểm định chiến lược giao dịch hệ thống trên **SPY, dữ liệu ngày 2007–2024 (4.529 phiên)**. Hệ thống được xây theo từng module; mỗi sprint kết thúc bằng một Architecture Decision Record (ADR) ghi mục tiêu, thiết kế đã chọn, lý do và những gì phải đánh đổi.
 
 Trọng tâm là **không tự đánh lừa mình**: chặn look-ahead, luôn tính chi phí, kiểm định ngoài mẫu, đăng ký giả thuyết trước khi xem kết quả, và ghi lại kết quả âm thay vì tinh chỉnh cho tới khi đẹp.
@@ -24,6 +26,8 @@ Trọng tâm là **không tự đánh lừa mình**: chặn look-ahead, luôn t�
 | P. Danh mục | Ước lượng ma trận hiệp phương sai, Markowitz, risk parity | ⬜ Kế hoạch |
 
 **Tiếp theo trong Module 3:** Deflated Sharpe Ratio và PBO (3.6b), bootstrap và permutation test (3.6c), đòn bẩy, chi phí vốn và risk of ruin (3.7). Kế hoạch đầy đủ: [`docs/ROADMAP-v3.1.md`](docs/ROADMAP-v3.1.md).
+
+**Lịch sử commit:** dự án được phát triển cục bộ từ 05/2026 và công bố lên GitHub vào 12/2026, nên lịch sử Git ở đây ngắn. Tiến độ và quyết định của từng sprint được ghi trong [ADR](docs/adr/) và [roadmap](docs/ROADMAP-v3.1.md). Các mốc theo ngày ghi trong ADR: data pipeline (06/2026) → tín hiệu (06–07) → backtest engine, metric và chi phí (cuối 07) → metric trực giao (08) → walk-forward (09).
 
 **Test:** 237 test pytest; CI chạy toàn bộ, trừ một test cần dữ liệu thị trường tải về (test này tự bỏ qua).
 
