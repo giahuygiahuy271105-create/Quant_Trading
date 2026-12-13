@@ -4,6 +4,8 @@
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+Personal project (May 2026 – present) by Bùi Gia Huy. Bản tiếng Việt: [README.vi.md](README.vi.md).
+
 A Python framework for researching and stress-testing systematic trading strategies on **SPY daily data, 2007–2024** (4,529 bars). It is built module by module, and every sprint closes with an Architecture Decision Record (ADR) that states the goal, the design chosen, why, and what was traded away.
 
 The emphasis is on **not fooling yourself**: no look-ahead, realistic costs, out-of-sample validation, pre-registered hypotheses, and negative results written up instead of tuned away.
@@ -86,6 +88,17 @@ flowchart LR
 - **Costs are always on.** Commission and slippage are charged on turnover, and borrow cost on short exposure.
 - **Backward compatibility is tested.** With stops disabled, the current engine must reproduce the Sprint 3.3 engine bit-for-bit (frozen copy in `tests/legacy/`).
 - **Metrics are checked for redundancy.** Sprint 3.2b found that 11 metrics collapse to about 4 independent dimensions (e.g. Sharpe–Calmar ρ = 0.915), so reports use orthogonal metrics instead of repeating one signal.
+
+## Leakage controls
+
+| Rule | Tests |
+|---|---|
+| A signal at *t* is traded from *t + 1* | `test_engine::TestGoldenPerfectForesight`, `test_engine::TestGoldenBuyAndHold` |
+| Position sizing only uses returns up to *t − 1* | `test_kelly::TestKellyAntiLookAhead`, `test_volatility_target::TestVolTargetAntiLookAhead`, `test_sizing::test_rolling_on_lagged_excludes_current_bar` |
+| Appending future data must not change past decisions | `test_stops::test_future_data_does_not_change_past_decisions`, `test_regime::test_future_data_does_not_change_past_labels` |
+| HMM uses filtered probabilities only; features are rolling-standardised, not full-sample | `test_regime_hmm::test_filtered_does_not_use_future`, `test_regime_hmm::test_smoothed_DOES_use_future`, `test_regime_hmm::test_features_rolling_not_global` |
+| Train and test slices never overlap and keep a purge gap | `test_walk_forward::test_no_leakage_catches_missing_purge`, `test_walk_forward::test_purge_gap_is_exact`, `test_walk_forward::test_slices_do_not_overlap_in_data` |
+| Parameter selection cannot be gamed by near-inactive strategies | `test_walk_forward::test_sparse_strategy_gets_absurdly_high_sharpe_without_floor`, `test_walk_forward::test_exposure_floor_rejects_sparse_strategy` |
 
 ## Repository layout
 
