@@ -2,3 +2,6 @@
 *.png binary
 *.parquet binary
 *.docx binary
+
+# Notebooks hold large rendered outputs; count the repo as Python, not Jupyter
+*.ipynb linguist-documentation
