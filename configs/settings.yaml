@@ -1,0 +1,23 @@
+# ============================================================
+# BẢNG ĐIỀU KHIỂN TOÀN HỆ THỐNG
+# Thay đổi ở đây → toàn bộ hệ thống tự cập nhật
+# ============================================================
+
+data:
+  ticker: "JPM"            # Mã cổ phiếu (mẫu thử nghiệm)
+  start_date: "2020-01-01"  # Ngày bắt đầu lấy dữ liệu
+  end_date: "2024-12-31"    # Ngày kết thúc
+
+strategy:
+  sma_short: 20             # Moving average ngắn hạn (ngày)
+  sma_long: 50              # Moving average dài hạn (ngày)
+
+risk:
+  initial_capital: 10000    # Vốn ban đầu (USD)
+  max_position_pct: 0.10    # Tối đa 10% vốn cho 1 lệnh
+  stop_loss_pct: 0.02       # Cắt lỗ khi giá giảm 2%
+
+paths:
+  raw: "data/raw"
+  cache: "data/cache"
+  processed: "data/processed"

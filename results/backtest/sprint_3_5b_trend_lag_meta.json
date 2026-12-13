@@ -1,0 +1,21 @@
+{
+  "sprint": "3.5b",
+  "test": "H_lag",
+  "generated_at": "2026-08-27T22:02:47",
+  "pre_registered": {
+    "n_variants": 6,
+    "variants": [
+      "sma_50_200",
+      "sma_20_50",
+      "sma_10_30",
+      "slope_50",
+      "cumret_60",
+      "cumret_20"
+    ],
+    "horizon": 20,
+    "t_threshold": 3.5,
+    "overlap_correction": "n_eff = n / horizon"
+  },
+  "n_passed": 0,
+  "verdict": "REJECT H_lag"
+}

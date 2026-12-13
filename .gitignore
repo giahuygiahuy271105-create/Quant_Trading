@@ -1,0 +1,51 @@
+# --- Data: never committed (Yahoo Finance data is not redistributable) ---
+data/**
+!data/**/
+!data/**/.gitkeep
+.yfinance-cache/
+
+# --- Large generated results (regenerate with scripts/) ---
+results/**/*.parquet
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Tests / tooling ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Secrets ---
+.env
+.env.*
+configs/secrets.yaml
+*.key
+*.pem
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Chat-only working files ---
+docs/SNAPSHOT.md
+*.tmp
+
+# --- Kept locally, not published ---
+docs/How to run.md
+docs/adr/**/*.docx
+docs/adr/**/*TEMPLATE*
+scripts/make_snapshot.py
+.env.example
+data/*.pkl

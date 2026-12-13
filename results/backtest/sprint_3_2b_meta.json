@@ -1,0 +1,32 @@
+{
+  "sprint": "3.2b",
+  "generated_at": "2026-08-22T14:49:01",
+  "n_configs": 164,
+  "corr_columns": [
+    "sharpe_ratio",
+    "sortino_ratio",
+    "calmar_ratio",
+    "martin_ratio",
+    "annual_volatility",
+    "max_drawdown",
+    "ulcer_index",
+    "cvar_historical",
+    "var_historical",
+    "skewness",
+    "excess_kurtosis"
+  ],
+  "corr_method": "spearman",
+  "flag_yellow": 0.8,
+  "flag_red": 0.9,
+  "mvar_nan_count": 164,
+  "cf_nonmonotonic_count": 164,
+  "source_sha256": {
+    "scripts/experiment_sprint_3_2b.py": "7f3021b0be82efb3",
+    "src/backtest/metrics/_core.py": "a26daac9c09bcf7a",
+    "src/backtest/metrics/ratios.py": "063e73b8de7e8084",
+    "src/backtest/metrics/drawdown.py": "5869b3fe55952f44",
+    "src/backtest/metrics/distribution.py": "7042740accd8878c",
+    "src/backtest/metrics/tail.py": "741a5e834517bfa0",
+    "src/backtest/metrics/orthogonality.py": "b8a18172686f2a31"
+  }
+}

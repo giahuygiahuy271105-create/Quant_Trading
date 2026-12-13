@@ -1,0 +1,35 @@
+{
+  "sprint": "3.5c",
+  "generated_at": "2026-08-31T11:52:34",
+  "runtime_sec": 218.7,
+  "pre_registered": {
+    "n_states_grid": [
+      2,
+      3,
+      4
+    ],
+    "tie_break": "BIC",
+    "horizon": 20,
+    "t_threshold": 3.69,
+    "probability": "filtered_only",
+    "overlap_correction": "n_eff = n / horizon"
+  },
+  "n_states_chosen": 4,
+  "aic_choice": 4,
+  "bic_choice": 4,
+  "t_fullsample": 0.08768333392871105,
+  "t_expanding": -0.7754604227893571,
+  "t_sticky": NaN,
+  "kappa_used": 0,
+  "crosscheck_3_5b": {
+    "overlap": 0.5941493893780176,
+    "n_common": 3521,
+    "flag": false
+  },
+  "lookahead_gap": {
+    "mean_abs_diff": 0.12207863427763077,
+    "max_abs_diff": 0.910848152383363,
+    "label_agreement": 0.884264671498714
+  },
+  "verdict": "FAIL"
+}

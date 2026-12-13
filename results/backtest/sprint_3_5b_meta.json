@@ -1,0 +1,23 @@
+{
+  "sprint": "3.5b",
+  "generated_at": "2026-08-25T16:16:29",
+  "ticker": "SPY",
+  "n_bars": 4529,
+  "date_range": [
+    "2007-01-03",
+    "2024-12-30"
+  ],
+  "params_locked": {
+    "sideway_atr_mult": 1.0,
+    "vol_percentile": 0.7,
+    "vol_window": 252,
+    "min_regime_bars": 250
+  },
+  "n_warmup": 265,
+  "n_flagged_regimes": 2,
+  "source_sha256": {
+    "scripts/experiment_sprint_3_5b.py": "5cdf5eaed44c1d2d",
+    "src/features/regime.py": "1831d86429c1f36b",
+    "src/risk/atr.py": "f34f4f6c68d68f3e"
+  }
+}

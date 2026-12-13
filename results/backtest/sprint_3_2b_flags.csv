@@ -1,0 +1,12 @@
+,sharpe_ratio,sortino_ratio,calmar_ratio,martin_ratio,annual_volatility,max_drawdown,ulcer_index,cvar_historical,var_historical,skewness,excess_kurtosis
+sharpe_ratio,,red,red,red,,,,,,,
+sortino_ratio,red,,red,red,,,,,,,
+calmar_ratio,red,red,,red,,,,,,,
+martin_ratio,red,red,red,,,,,,,,
+annual_volatility,,,,,,red,yellow,red,red,,yellow
+max_drawdown,,,,,red,,red,red,red,,
+ulcer_index,,,,,yellow,red,,yellow,yellow,,
+cvar_historical,,,,,red,red,yellow,,red,,yellow
+var_historical,,,,,red,red,yellow,red,,,yellow
+skewness,,,,,,,,,,,
+excess_kurtosis,,,,,yellow,,,yellow,yellow,,

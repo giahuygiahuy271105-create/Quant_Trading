@@ -1,0 +1,87 @@
+{
+  "sprint": "3.5",
+  "generated_at": "2026-08-11T10:33:46",
+  "data_file": "ORCL_processed.parquet",
+  "n_bars": 1257,
+  "date_range": [
+    "2020-01-02",
+    "2024-12-30"
+  ],
+  "trim_warmup": 60,
+  "initial_capital": 10000.0,
+  "cost": {
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "borrow_rate": 0.03
+  },
+  "grid": {
+    "k": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "mode": [
+      "atr_fixed",
+      "trailing"
+    ],
+    "trigger": [
+      "intrabar",
+      "close"
+    ],
+    "lock": [
+      true,
+      false
+    ],
+    "atr_n": 14
+  },
+  "strategies": {
+    "SMA_longonly": {
+      "source": "src.features.momentum.sma_crossover_signal",
+      "params": [
+        20,
+        50
+      ],
+      "canonical": true
+    },
+    "SMA_longshort": {
+      "source": "derived: 0 -> -1",
+      "params": [
+        20,
+        50
+      ],
+      "canonical": false
+    },
+    "RSI_longshort": {
+      "source": "src.features.rsi.rsi_signal",
+      "params": [
+        14,
+        30.0,
+        40.0,
+        60.0,
+        70.0
+      ],
+      "canonical": true
+    },
+    "RSI_longonly": {
+      "source": "derived: clip(lower=0)",
+      "params": [
+        14,
+        30.0,
+        40.0
+      ],
+      "canonical": false
+    }
+  },
+  "n_backtests": 164,
+  "source_sha256": {
+    "scripts/experiment_sprint_3_5.py": "35f4ed379f9a7dcf",
+    "src/backtest/engine.py": "09685172fa8917ea",
+    "src/backtest/metrics.py": "08b287d353b3d51a",
+    "src/risk/stops.py": "bd31d864482bfb2e",
+    "src/risk/atr.py": "f34f4f6c68d68f3e",
+    "src/features/momentum.py": "9e18ee729f66d2b4",
+    "src/features/rsi.py": "c2d4607b5550feab"
+  }
+}

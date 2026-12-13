@@ -1,0 +1,86 @@
+{
+  "sprint": "3.6",
+  "generated_at": "2026-09-05T14:08:43",
+  "data": {
+    "file": "SPY_processed.parquet",
+    "n_bars": 4529,
+    "start": "2007-01-03",
+    "end": "2024-12-30"
+  },
+  "specs": {
+    "primary_mode": "rolling",
+    "reference_mode": "anchored",
+    "train_size": 1008,
+    "test_size": 252,
+    "step": 252,
+    "purge": 21,
+    "embargo": 0,
+    "min_test_size": 126,
+    "n_folds": 14,
+    "round": 2,
+    "metric": "compute_sharpe_arithmetic",
+    "selection_exposure_floor": 0.1,
+    "exposure_floor_applied_to": "train only (bộ lọc CHỌN, không lọc OOS)",
+    "strategy": "rsi_signal (canonical, long/short)",
+    "canonical": [
+      14,
+      20,
+      10
+    ],
+    "windows": [
+      5,
+      7,
+      10,
+      14,
+      21,
+      28,
+      35
+    ],
+    "d_entry": [
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "d_exit": [
+      2,
+      5,
+      10,
+      15
+    ],
+    "cost": {
+      "commission": 0.001,
+      "slippage": 0.0005,
+      "borrow_rate": 0.03,
+      "scenario": "ADR-3.3 realistic"
+    },
+    "stop_config": null,
+    "sizing": null,
+    "position_at_fold_boundary": "inherit"
+  },
+  "trials": {
+    "grid_size": 119,
+    "grid_size_note": "|Theta| — số lần thử trong MỘT lần chọn tham số. ĐÂY là con số Deflated Sharpe Ratio cần (Bailey & Lopez de Prado 2014).",
+    "argmax_calls_per_design": 1666,
+    "argmax_calls_note": "|Theta| x n_folds — chỉ để truy vết, KHÔNG dùng cho DSR.",
+    "wfa_designs": 2,
+    "wfa_designs_note": "Số thiết kế walk-forward (rolling + anchored) — con số cho Bonferroni ở cấp KẾT LUẬN SPRINT. LƯU Ý: hai thiết kế dùng CÁC LÁT TEST GIỐNG HỆT NHAU, chỉ khác train, nên chúng tương quan rất mạnh — KHÔNG phải 2 phép thử độc lập. Nhân đôi ngưỡng Bonferroni cho chúng là quá bảo thủ.",
+    "cumulative_with_prior_sprints": false,
+    "cumulative_note": "KHÔNG cộng dồn với 3.5b/3.5c. Nguyên tắc Architect: chỉ cộng dồn khi CÙNG một giả thuyết gốc. Giả thuyết 3.6 ('việc tối ưu tham số có tạo giá trị không') khác giả thuyết 3.5b/c ('regime detection có tạo giá trị không')."
+  },
+  "known_limitations": [
+    "14 fold: trung vị và phân tán ước lượng từ mẫu nhỏ.",
+    "CHƯA hiệu chuẩn mốc null — Monte Carlo tiền kiểm cho Degradation ~0.81 trên DGP dừng, nên ngưỡng 0.5 đang so với mốc 1.0 là chưa đúng. Hiệu chuẩn bằng bootstrap khối -> Sprint 3.6c.",
+    "Lưới A giả định ngưỡng ĐỐI XỨNG quanh 50 — kết luận chỉ đúng trong lớp chiến lược đối xứng (D34).",
+    "VÒNG 2: thiết kế được sửa SAU khi đã thấy kết quả vòng 1, nên kém tin cậy hơn vòng 1 về mặt phương pháp. Điều duy nhất giữ được tính tin cậy: EXPOSURE_FLOOR = 0.10 KHÔNG do vòng 2 bịa ra — nó là MIN_TIM_FLOOR đã có sẵn trong _core.py từ Sprint 3.2b, và chỉ có ĐÚNG MỘT giá trị được thử."
+  ],
+  "source_sha256": {
+    "engine.py": "09685172fa8917ea67e58dff9403fd969e6969a9420ebd86932919f6e5c49ae1",
+    "rsi.py": "c2d4607b5550feaba95d02b0c61b7f00d8df790b8f5e6c43f30b82e27f16d31d",
+    "splitters.py": "de56b43d0c8bd8b0796d3b783c2169296f81da67e34b704d144392dc590625a0",
+    "walk_forward.py": "0c0ec4795e112675521f5cd3991facd5a2a72be9e4fee90d4c3c93fbb800c823",
+    "ratios.py": "d9aa36bf46b99217ab7d0b91d38c75c173c7c7ceef8091024844d9cc14b5f2b7",
+    "experiment_sprint_3_6.py": "4a17eee5a7e5fb789666c0677a3eebea1823bb928acbb9e21235cf7f5e013881"
+  }
+}
